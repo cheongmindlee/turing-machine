@@ -94,6 +94,7 @@ TaskStatus check_result(scheduler_t* scheduler, operation_t operation, result_t*
     }
 
     // Add concatenation behavior later
+    result->split = -1; 
     return RUNNING;
 }
 
