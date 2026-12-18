@@ -1,0 +1,14 @@
+# Compiled program
+tm
+
+# Mac debug symbols (created by gcc -g)
+*.dSYM/
+
+# Object files
+*.o
+
+# Program output
+results.txt
+
+# Mac Finder files
+.DS_Store

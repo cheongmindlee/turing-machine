@@ -6,6 +6,7 @@
 
 #define MAX_LENGTH 20
 #define MAX_INPUT ((1 << (MAX_LENGTH + 1)) - 1)
+#define OUTPUT_FILE "results.txt"
 /*
  * Generate all binary strings up to a certain length using the division agorithm
 */
@@ -119,20 +120,29 @@ int main(int argc, char** argv){
         create_threads(&run, inputs, num_inputs, results);
     }
 
-    // output the computation results
+    // write the computation results to a file instead of the terminal
+    FILE* output = fopen(OUTPUT_FILE, "w");
+    if (output == NULL) {
+        fprintf(stderr, "Could not open %s for writing\n", OUTPUT_FILE);
+        return -1;
+    }
+
     for(int i = 0; i <num_inputs; i++){
-        printf("%s   ", inputs[i]);
+        fprintf(output, "%s   ", inputs[i]);
 
         if(results[i].status == ACCEPT){
-            printf("ACCEPTED");
+            fprintf(output, "ACCEPTED");
         } else if (results[i].status == REJECT) {
-            printf("REJECTED");
+            fprintf(output, "REJECTED");
         } else if (results[i].status == LOOPING) {
-            printf("LOOPING");
-        } 
+            fprintf(output, "LOOPING");
+        }
 
-        printf("   steps=%ld\n", results[i].steps);
+        fprintf(output, "   steps=%ld\n", results[i].steps);
     }
+
+    fclose(output);
+    printf("Wrote %d result(s) to %s\n", num_inputs, OUTPUT_FILE);
 
     return 0;
 }
