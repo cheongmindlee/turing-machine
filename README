@@ -1,0 +1,9 @@
+
+Some outside sources used:
+
+Inspiration for storing Turing Machine descriptions. 
+
+*Sarah put here please*
+
+We were having problems with allocating to much memory for our arrays and apparently making the arrays static is a good solution, and we were to lazy to use malloc.
+https://stackoverflow.com/questions/7902228/segmentation-fault-large-arrays
