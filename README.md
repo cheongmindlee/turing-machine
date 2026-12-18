@@ -15,6 +15,33 @@ The program:
 - runs one input string, or every binary string up to a given length using a pool of worker threads,
 - writes the results to `results.txt`.
 
+## Course Concepts
+
+The project uses one element from each of the three required categories.
+
+### Virtualization: time on the CPU (`scheduler.c`)
+
+CPU time is the limited resource, measured in Turing machine steps. Each computation (one machine running on one input) is a task with its own state, tape and head position, like a process. The scheduler decides which task runs next:
+
+- **FIFO** keeps running the same task until it halts. If that task never halts, the other tasks never get a turn (starvation).
+- **Round robin** gives each running task one step, then moves on to the next one. This interleaving is dovetailing: every task that would halt eventually does.
+
+A maximum step limit (100,000) ends computations that may never halt. Each task also gets its own tape in memory, so tasks never share or overwrite each other's tapes.
+
+### Concurrency: CPU threads with pthreads (`threads.c`)
+
+With `-all N`, there can be thousands of input strings. Four worker threads share the work:
+
+- Each thread repeatedly takes the next unprocessed input. The shared counter of the next input is protected by a **mutex**, so no two threads take the same input.
+- Each input gets its own independent scheduler, so threads never share tasks or tapes.
+- The machine descriptions are shared but only read, never changed.
+- Each thread writes its answer into that input's own slot of the results array, so the results need no lock.
+
+### Persistence: data storage in files (`translator.c`, `main.c`)
+
+- **Input:** machines are stored as `.tm` text files. The translator reads them line by line, skips comments and empty lines, checks the header values, and fills in the machine structs.
+- **Output:** results are written to `results.txt`, one line per input string, so they can be read or compared after the program exits.
+
 ## Building
 
 ```sh
